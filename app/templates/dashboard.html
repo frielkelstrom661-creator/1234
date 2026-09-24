@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+
+{% block content %}
+    <h1>Обзор системы планирования (ЕСКД)</h1>
+    <p>Добро пожаловать в систему управления производством. Здесь вы можете вести учет номенклатуры, составов изделий (спецификаций), технологических операций и рассчитывать загрузку рабочих центров.</p>
+
+    <div style="display: flex; gap: 20px; margin-top: 30px;">
+        <div style="border: 1px solid #ccc; padding: 20px; border-radius: 5px; flex: 1;">
+            <h3>Всего номенклатуры</h3>
+            <p style="font-size: 24px; font-weight: bold;">{{ items_count }}</p>
+        </div>
+        <div style="border: 1px solid #ccc; padding: 20px; border-radius: 5px; flex: 1;">
+            <h3>Сборочных единиц</h3>
+            <p style="font-size: 24px; font-weight: bold;">{{ assemblies_count }}</p>
+        </div>
+        <div style="border: 1px solid #ccc; padding: 20px; border-radius: 5px; flex: 1;">
+            <h3>Рабочих центров</h3>
+            <p style="font-size: 24px; font-weight: bold;">{{ work_centers_count }}</p>
+        </div>
+    </div>
+{% endblock %}

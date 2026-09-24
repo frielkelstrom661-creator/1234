@@ -1,0 +1,23 @@
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+
+# База данных
+*.sqlite3
+production.db
+
+# Логи и окружение
+*.log
+server_output.log
+.env
+.venv/
+venv/
+ENV/
+env.bak/
+venv.bak/
+
+# Инструменты тестирования
+.pytest_cache/
+.coverage
+htmlcov/

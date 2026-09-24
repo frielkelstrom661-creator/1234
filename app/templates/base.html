@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ title }} - Планирование производства</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 0; padding: 0; display: flex; }
+        .sidebar { width: 250px; background-color: #f4f4f4; padding: 20px; height: 100vh; }
+        .sidebar a { display: block; padding: 10px; color: #333; text-decoration: none; margin-bottom: 5px; }
+        .sidebar a:hover { background-color: #ddd; }
+        .content { padding: 20px; flex-grow: 1; }
+        table { border-collapse: collapse; width: 100%; margin-top: 20px; }
+        th, td { border: 1px solid #ddd; padding: 8px; text-align: left; }
+        th { background-color: #f2f2f2; }
+    </style>
+</head>
+<body>
+    <div class="sidebar">
+        <h2>Меню</h2>
+        <a href="/">Главная (Дашборд)</a>
+        <a href="/items">Номенклатура</a>
+        <a href="/specifications">Спецификации (Состав)</a>
+        <a href="/workload">Расчет нагрузки</a>
+    </div>
+    <div class="content">
+        {% block content %}{% endblock %}
+    </div>
+</body>
+</html>
