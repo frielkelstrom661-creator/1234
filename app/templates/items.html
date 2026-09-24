@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+
+{% block content %}
+    <h1>Номенклатура</h1>
+
+    <h3>Добавить новую запись</h3>
+    <form action="/items" method="post" style="margin-bottom: 30px;">
+        <label>Наименование: <input type="text" name="name" required></label><br><br>
+        <label>Обозначение (ЕСКД): <input type="text" name="designation"></label><br><br>
+        <label><input type="checkbox" name="is_assembly"> Это сборочная единица</label><br><br>
+        <button type="submit">Добавить</button>
+    </form>
+
+    <h3>Список номенклатуры</h3>
+    <table>
+        <tr>
+            <th>ID</th>
+            <th>Обозначение</th>
+            <th>Наименование</th>
+            <th>Тип</th>
+        </tr>
+        {% for item in items %}
+        <tr>
+            <td>{{ item.id }}</td>
+            <td>{{ item.designation }}</td>
+            <td>{{ item.name }}</td>
+            <td>{% if item.is_assembly %}Сборка{% else %}Деталь/Материал{% endif %}</td>
+        </tr>
+        {% endfor %}
+    </table>
+{% endblock %}

@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+
+{% block content %}
+    <h1>Расчет нагрузки на производство</h1>
+
+    <p>Выберите изделие (сборку) и укажите количество, чтобы рассчитать суммарную потребность во времени на рабочих центрах.</p>
+
+    <form action="/workload" method="get" style="margin-bottom: 30px;">
+        <label>Изделие:
+            <select name="plan_item_id" required>
+                {% for item in assemblies %}
+                <option value="{{ item.id }}" {% if request.query_params.plan_item_id == (item.id|string) %}selected{% endif %}>
+                    [{{ item.designation }}] {{ item.name }}
+                </option>
+                {% endfor %}
+            </select>
+        </label><br><br>
+
+        <label>План выпуска (шт):
+            <input type="number" step="1" name="plan_quantity" required value="{{ request.query_params.plan_quantity or 1 }}">
+        </label><br><br>
+        <button type="submit">Рассчитать нагрузку</button>
+    </form>
+
+    {% if workload is not none %}
+        <h3>Результаты расчета нагрузки</h3>
+        <table>
+            <tr>
+                <th>Рабочий центр</th>
+                <th>Суммарное время (мин)</th>
+                <th>Суммарное время (часы)</th>
+            </tr>
+            {% for row in workload %}
+            <tr>
+                <td>{{ row.name }}</td>
+                <td>{{ row.total_time }}</td>
+                <td>{{ (row.total_time / 60)|round(2) }}</td>
+            </tr>
+            {% else %}
+            <tr>
+                <td colspan="3">Нет данных о технологических операциях для данного изделия и его компонентов.</td>
+            </tr>
+            {% endfor %}
+        </table>
+    {% endif %}
+{% endblock %}

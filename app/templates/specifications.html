@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+
+{% block content %}
+    <h1>Спецификации (Состав изделия)</h1>
+
+    <h3>Добавить связь (Компонент в Сборку)</h3>
+    <form action="/specifications" method="post" style="margin-bottom: 30px;">
+        <label>Сборочная единица (Родитель):
+            <select name="parent_id" required>
+                {% for item in assemblies %}
+                <option value="{{ item.id }}">{{ item.designation }} {{ item.name }}</option>
+                {% endfor %}
+            </select>
+        </label><br><br>
+
+        <label>Компонент (Потомок):
+            <select name="child_id" required>
+                {% for item in all_items %}
+                <option value="{{ item.id }}">{{ item.designation }} {{ item.name }}</option>
+                {% endfor %}
+            </select>
+        </label><br><br>
+
+        <label>Количество на 1 сборку: <input type="number" step="0.01" name="quantity" required value="1"></label><br><br>
+        <button type="submit">Добавить в спецификацию</button>
+    </form>
+
+    <h3>Текущие связи (Спецификации)</h3>
+    <table>
+        <tr>
+            <th>Сборка (Куда входит)</th>
+            <th>Компонент (Что входит)</th>
+            <th>Кол-во</th>
+        </tr>
+        {% for spec in specifications %}
+        <tr>
+            <td>[{{ spec.parent.designation }}] {{ spec.parent.name }}</td>
+            <td>[{{ spec.child.designation }}] {{ spec.child.name }}</td>
+            <td>{{ spec.quantity }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+{% endblock %}
